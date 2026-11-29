@@ -1,32 +1,33 @@
 # mo-rizvi — personal site
 
-Single-page profile for Mohammed Ali Rizvi, analytics engineer. Deployed as a
-[Render Static Site](https://render.com/docs/static-sites) from this repo.
+Single-page profile for Mohammed Ali Rizvi, principal analytics engineer.
+Deployed as a [Render Static Site](https://render.com/docs/static-sites) from
+this repo.
 
-No build step: plain HTML, CSS and one ES module. Three.js is loaded from
-jsDelivr via an import map for the lineage-DAG hero; if the CDN or WebGL is
-unavailable, or `prefers-reduced-motion` is set, the page falls back to a static
-gradient and is otherwise complete.
+No build step and no dependencies beyond Google Fonts: plain HTML, CSS and two
+small ES modules. The whole page fits one laptop screen; each role opens a
+right-hand panel with bullets, a flow strip of the real systems involved, and
+the stack.
 
 ## Files
 
 ```
-index.html   content, project tiles, the <dialog> project sheet, import map
-styles.css   tokens (dark-first, light variant), layout, card depth, lineage styles
-main.js      scroll reveals, card tilt, Three.js DAG in the hero
-lineage.js   interactive lineage: SVG layered graph, click-to-trace, deep links
-projects.js  the three project models (nodes, edges, descriptions) — edit this
-render.yaml  Render Blueprint (static, publish dir ".", no build)
+index.html                     page shell: header, headline, lede, tools strip, the <dialog> panel
+styles.css                     tokens (light, dark via prefers-color-scheme), layout, panel, flow strips
+roles.js                       every role's copy: bullets, flows, stack, "next" — edit this
+main.js                        renders the role rows and the panel; hash routing
+Mohammed-Ali-Rizvi-Resume.pdf  exported from resume-adjuster/default/regular (no street address)
+render.yaml                    Render Blueprint (static, publish dir ".", no build)
 ```
 
-## Editing a project's lineage
+## Editing a role
 
-Everything about the three projects lives in `projects.js`. Each project has
-`nodes` (`id`, `layer` 0–4, `kind`, `label`, `desc`) and `edges` (`[from, to]`
-pairs of node ids). `highlight` is the node id that gets selected when the
-sheet opens. Layers are `Sources → Staging → Intermediate → Marts → Consumers`;
-column widths follow the longest label. Deep links: `/#nova-credit`,
-`/#oracle`, `/#stripe`.
+Everything about a role lives in `roles.js`. `flows` are strips of stages read
+left to right; each node is `{ name, note? }`, where `name` is a real system or
+step and `note` says what it held or did. Keep them factual: no invented table
+names. Roles with `earlier: true` appear in the "Earlier" line instead of as a
+row. Deep links: `/#nova-credit`, `/#oracle`, `/#evernest`, `/#stripe`,
+`/#goodrx`, `/#ibm`, `/#expedia`, `/#facebook`.
 
 ## Run locally
 
@@ -36,7 +37,7 @@ python -m http.server 8080
 ```
 
 Any static server works; the page must be served over http(s) (not `file://`)
-because `main.js` is an ES module.
+because `main.js` imports `roles.js` as an ES module.
 
 ## Deploy on Render
 
