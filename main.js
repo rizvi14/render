@@ -1,4 +1,4 @@
-import { roles } from './roles.js';
+import { roles, logos } from './roles.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const el = (tag, cls, text) => {
@@ -35,6 +35,18 @@ for (const r of earlier) {
   const a = el('a', 'earlier-link', r.company);
   a.href = `#${r.id}`;
   earlierList.append(a);
+}
+
+const wall = $('#logos');
+for (const l of logos) {
+  const r = roles.find((x) => x.id === l.id);
+  const a = el('a', 'logo');
+  a.href = `#${r.id}`;
+  a.title = r.company;
+  const img = Object.assign(el('img'), { src: l.src, alt: r.company, height: l.h, decoding: 'async' });
+  img.style.height = `${l.h}px`;
+  a.append(img);
+  wall.append(a);
 }
 
 // ---- detail panel ----------------------------------------------------------

@@ -207,3 +207,17 @@ export const roles = [
     stack: ['SQL', 'Presto', 'Hive'],
   },
 ];
+
+// The logo wall, in order of name recognition (not chronology). `id` links the
+// logo to its role panel; `h` is the rendered height in px, tuned per mark so
+// the wordmarks carry similar visual weight.
+export const logos = [
+  { id: 'facebook', src: 'logos/facebook.svg', h: 21 },
+  { id: 'stripe', src: 'logos/stripe.svg', h: 27 },
+  { id: 'oracle', src: 'logos/oracle.svg', h: 15 },
+  { id: 'ibm', src: 'logos/ibm.svg', h: 25 },
+  { id: 'expedia', src: 'logos/expedia.svg', h: 24 },
+  { id: 'goodrx', src: 'logos/goodrx.svg', h: 21 },
+  { id: 'nova-credit', src: 'logos/nova-credit.svg', h: 22 },
+  { id: 'evernest', src: 'logos/evernest.png', h: 24 },
+];

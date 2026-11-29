@@ -16,6 +16,7 @@ index.html                     page shell: header, headline, lede, tools strip, 
 styles.css                     tokens (light, dark via prefers-color-scheme), layout, panel, flow strips
 roles.js                       every role's copy: bullets, flows, stack, "next" — edit this
 main.js                        renders the role rows and the panel; hash routing
+logos/                         company + UT marks (Wikimedia Commons; Nova Credit and Evernest from their own sites)
 Mohammed-Ali-Rizvi-Resume.pdf  exported from resume-adjuster/default/regular (no street address)
 render.yaml                    Render Blueprint (static, publish dir ".", no build)
 ```
@@ -26,7 +27,7 @@ Everything about a role lives in `roles.js`. `flows` are strips of stages read
 left to right; each node is `{ name, note? }`, where `name` is a real system or
 step and `note` says what it held or did. Keep them factual: no invented table
 names. Roles with `earlier: true` appear in the "Earlier" line instead of as a
-row. Deep links: `/#nova-credit`, `/#oracle`, `/#evernest`, `/#stripe`,
+row; `logos` at the bottom of the file sets the logo wall order and sizes. Deep links: `/#nova-credit`, `/#oracle`, `/#evernest`, `/#stripe`,
 `/#goodrx`, `/#ibm`, `/#expedia`, `/#facebook`.
 
 ## Run locally
