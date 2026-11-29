@@ -146,24 +146,20 @@ p, h1, h2, ul, ol, figure { margin: 0; }
 .block .label { margin-bottom: 12px; }
 
 .logos {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px 20px;
-  align-items: center;
+  gap: 16px;
 }
-.logo {
+.logo-row {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  min-width: 0;
-  height: 40px;
-  border-radius: 3px;
+  height: 9cqw;
 }
+.logo { display: block; border-radius: 3px; }
 .logo img {
   display: block;
   width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: left center;
   filter: grayscale(1) contrast(1.15);
   opacity: .62;
   transition: filter .2s, opacity .2s;
@@ -393,7 +389,6 @@ p, h1, h2, ul, ol, figure { margin: 0; }
   .row-what { grid-row: 3; }
   .row-go { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
   .work .hint { display: none; }
-  .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .edu { flex-wrap: wrap; gap: 10px 16px; }
   .edu .label { flex-basis: 100%; }
 

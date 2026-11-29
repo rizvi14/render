@@ -37,16 +37,25 @@ for (const r of earlier) {
   earlierList.append(a);
 }
 
+// Heights are in container-width units, so each row keeps its proportions and
+// spans the column at any width. 9.7cqw is the area that lets the widest row
+// of four fit with ~24px between logos.
+const AREA = 9.7;
 const wall = $('#logos');
-for (const l of logos) {
-  const r = roles.find((x) => x.id === l.id);
-  const a = el('a', 'logo');
-  a.href = `#${r.id}`;
-  a.title = r.company;
-  const img = Object.assign(el('img'), { src: l.src, alt: r.company, height: l.h, decoding: 'async' });
-  img.style.height = `${l.h}px`;
-  a.append(img);
-  wall.append(a);
+for (let i = 0; i < logos.length; i += 4) {
+  const row = el('div', 'logo-row');
+  for (const l of logos.slice(i, i + 4)) {
+    const r = roles.find((x) => x.id === l.id);
+    const a = el('a', 'logo');
+    a.href = `#${r.id}`;
+    a.title = r.company;
+    const img = Object.assign(el('img'), { src: l.src, alt: r.company, decoding: 'async' });
+    img.style.height = `${((AREA * l.weight) / Math.sqrt(l.ratio)).toFixed(2)}cqw`;
+    img.style.aspectRatio = String(l.ratio);
+    a.append(img);
+    row.append(a);
+  }
+  wall.append(row);
 }
 
 // ---- detail panel ----------------------------------------------------------

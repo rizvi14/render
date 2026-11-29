@@ -208,16 +208,18 @@ export const roles = [
   },
 ];
 
-// The logo wall, in order of name recognition (not chronology). `id` links the
-// logo to its role panel; `h` is the rendered height in px, tuned per mark so
-// the wordmarks carry similar visual weight.
+// The logo wall, in order of name recognition (not chronology), four per row.
+// `id` links the logo to its role panel. Every logo gets the same visual area,
+// so height = area / sqrt(ratio): `ratio` is the mark's measured ink
+// width ÷ height, and `weight` nudges marks that read heavier (<1) or lighter
+// (>1) than their area suggests.
 export const logos = [
-  { id: 'facebook', src: 'logos/facebook.svg', h: 21 },
-  { id: 'stripe', src: 'logos/stripe.svg', h: 27 },
-  { id: 'oracle', src: 'logos/oracle.svg', h: 15 },
-  { id: 'ibm', src: 'logos/ibm.svg', h: 25 },
-  { id: 'expedia', src: 'logos/expedia.svg', h: 24 },
-  { id: 'goodrx', src: 'logos/goodrx.svg', h: 21 },
-  { id: 'nova-credit', src: 'logos/nova-credit.svg', h: 22 },
-  { id: 'evernest', src: 'logos/evernest.png', h: 24 },
+  { id: 'facebook', src: 'logos/facebook.svg', ratio: 5.17, weight: 0.95 },
+  { id: 'stripe', src: 'logos/stripe.svg', ratio: 2.4, weight: 0.95 },
+  { id: 'oracle', src: 'logos/oracle.svg', ratio: 7.69, weight: 1.05 },
+  { id: 'ibm', src: 'logos/ibm.svg', ratio: 2.68, weight: 1.05 },
+  { id: 'expedia', src: 'logos/expedia.svg', ratio: 4.97, weight: 1 },
+  { id: 'goodrx', src: 'logos/goodrx.svg', ratio: 4.9, weight: 0.95 },
+  { id: 'nova-credit', src: 'logos/nova-credit.svg', ratio: 4.91, weight: 1.1 },
+  { id: 'evernest', src: 'logos/evernest.png', ratio: 3.73, weight: 1.05 },
 ];
